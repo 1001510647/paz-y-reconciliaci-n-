@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paz y Reconciliación | Un Camino Juntos</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        peace: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        earth: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#a18072',
+                            600: '#977669',
+                            700: '#846358',
+                            800: '#43302b',
+                            900: '#2c1e1a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-serif {
+            font-family: 'Merriweather', serif;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1f2937; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4b5563; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: #6b7280; 
+        }
+    </style>
+</head>
+<body class="bg-earth-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+
+    <nav class="fixed w-full z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center gap-2 group">
+                        <i class="fa-solid fa-dove text-peace-500 text-2xl group-hover:rotate-12 transition-transform duration-300"></i>
+                        <span class="font-serif font-bold text-xl text-gray-900 dark:text-white">Paz & Reconciliación</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-gray-600 dark:text-gray-300 hover:text-peace-600 dark:hover:text-peace-400 font-medium transition-colors">Inicio</a>
+                    <a href="#entender" class="text-gray-600 dark:text-gray-300 hover:text-peace-600 dark:hover:text-peace-400 font-medium transition-colors">Entender</a>
+                    <a href="#pilares" class="text-gray-600 dark:text-gray-300 hover:text-peace-600 dark:hover:text-peace-400 font-medium transition-colors">Pilares</a>
+                    <a href="#actuar" class="text-gray-600 dark:text-gray-300 hover:text-peace-600 dark:hover:text-peace-400 font-medium transition-colors">Actuar</a>
+                    
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" aria-label="Cambiar tema">
+                        <i id="theme-icon" class="fa-solid fa-moon text-gray-600 dark:text-gray-300"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button id="theme-toggle-mobile" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" aria-label="Cambiar tema">
+                        <i id="theme-icon-mobile" class="fa-solid fa-moon text-gray-600 dark:text-gray-300"></i>
+                    </button>
+                    <button id="mobile-menu-btn" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:text-peace-600 dark:hover:text-peace-400 hover:bg-gray-50 dark:hover:bg-gray-800">Inicio</a>
+                <a href="#entender" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:text-peace-600 dark:hover:text-peace-400 hover:bg-gray-50 dark:hover:bg-gray-800">Entender</a>
+                <a href="#pilares" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:text-peace-600 dark:hover:text-peace-400 hover:bg-gray-50 dark:hover:bg-gray-800">Pilares</a>
+                <a href="#actuar" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:text-peace-600 dark:hover:text-peace-400 hover:bg-gray-50 dark:hover:bg-gray-800">Actuar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="pt-24 pb-12 md:pt-32 md:pb-20 lg:pt-40 lg:pb-28 overflow-hidden relative">
+        <div class="absolute inset-0 z-0 opacity-10 dark:opacity-20">
+            <svg class="absolute left-0 top-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0,0 L100,0 L100,100 L0,100 Z" fill="url(#grad1)"></path>
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#38bdf8;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#a18072;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 fade-in">
+            <div class="text-center max-w-3xl mx-auto">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 dark:text-white mb-6">
+                    Construyendo Puentes, <span class="text-transparent bg-clip-text bg-gradient-to-r from-peace-500 to-peace-700">Sanando Heridas</span>
+                </h1>
+                <p class="mt-4 text-xl text-gray-600 dark:text-gray-300 mb-8 font-light leading-relaxed">
+                    La paz no es solo la ausencia de conflicto, es la presencia de justicia, equidad y entendimiento mutuo. La reconciliación es el camino que nos permite avanzar juntos.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#entender" class="inline-flex justify-center items-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-peace-600 hover:bg-peace-700 dark:bg-peace-500 dark:hover:bg-peace-600 shadow-lg hover:shadow-xl transition-all duration-300">
+                        Entender el Contexto
+                    </a>
+                    <a href="#actuar" class="inline-flex justify-center items-center px-8 py-3 border-2 border-peace-600 dark:border-peace-500 text-base font-medium rounded-full text-peace-700 dark:text-peace-400 hover:bg-peace-50 dark:hover:bg-gray-800 transition-all duration-300">
+                        Cómo Ayudar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entender Section -->
+    <section id="entender" class="py-16 md:py-24 bg-white dark:bg-gray-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-peace-600 dark:text-peace-400 uppercase tracking-widest mb-2">Comprender</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white font-serif">¿Qué significa la Reconciliación?</h3>
+                <div class="mt-4 w-24 h-1 bg-peace-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
+                    <p>
+                        La reconciliación es un proceso profundo y a menudo difícil que busca restaurar relaciones fracturadas tras un conflicto, violencia o injusticia. No significa olvidar o excusar los daños del pasado.
+                    </p>
+                    <p>
+                        Se trata de reconocer la verdad de lo ocurrido, reparar en la medida de lo posible a las víctimas, y crear las condiciones para que la convivencia pacífica sea posible en el futuro.
+                    </p>
+                    <blockquote class="border-l-4 border-peace-500 pl-4 py-2 italic font-serif text-gray-700 dark:text-gray-200 bg-gray-50 dark:bg-gray-700/50 rounded-r-lg">
+                        "La paz no puede mantenerse por la fuerza; solo puede lograrse mediante el entendimiento." 
+                        <footer class="text-sm mt-2 font-sans font-semibold text-gray-500 dark:text-gray-400">— Albert Einstein</footer>
+                    </blockquote>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden shadow-2xl group">
+                    <img src="https://placehold.co/800x600/eaddd7/43302b?text=Manos+Unidas" alt="Manos unidas en símbolo de reconciliación" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
+                        <div class="p-6 text-white">
+                            <p class="font-bold text-xl mb-1">El poder del diálogo</p>
+                            <p class="text-sm opacity-90">Encontrarse en las diferencias para construir un futuro común.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pilares Section -->
+    <section id="pilares" class="py-16 md:py-24 bg-earth-50 dark:bg-gray-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-peace-600 dark:text-peace-400 uppercase tracking-widest mb-2">Fundamentos</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white font-serif">Pilares de la Construcción de Paz</h3>
+                <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                    La paz sostenible se sostiene sobre estructuras sólidas que garantizan los derechos y la dignidad de todos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Pilar 1 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 dark:border-gray-700 text-center group">
+                    <div class="w-16 h-16 mx-auto bg-peace-100 dark:bg-peace-900/30 rounded-full flex items-center justify-center mb-6 group-hover:bg-peace-500 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-scale-balanced text-2xl text-peace-600 dark:text-peace-400 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-3 font-serif">Verdad y Justicia</h4>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Esclarecer los hechos, reconocer a las víctimas y asegurar que los responsables asuman las consecuencias de sus actos.</p>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 dark:border-gray-700 text-center group">
+                    <div class="w-16 h-16 mx-auto bg-peace-100 dark:bg-peace-900/30 rounded-full flex items-center justify-center mb-6 group-hover:bg-peace-500 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-hand-holding-heart text-2xl text-peace-600 dark:text-peace-400 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-3 font-serif">Reparación</h4>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Medidas tangibles y simbólicas para restituir, indemnizar y rehabilitar a quienes sufrieron daños durante el conflicto.</p>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 dark:border-gray-700 text-center group">
+                    <div class="w-16 h-16 mx-auto bg-peace-100 dark:bg-peace-900/30 rounded-full flex items-center justify-center mb-6 group-hover:bg-peace-500 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-shield-halved text-2xl text-peace-600 dark:text-peace-400 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-3 font-serif">No Repetición</h4>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Reformas institucionales y sociales que garanticen que las violaciones de derechos humanos no vuelvan a ocurrir.</p>
+                </div>
+
+                <!-- Pilar 4 -->
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100 dark:border-gray-700 text-center group">
+                    <div class="w-16 h-16 mx-auto bg-peace-100 dark:bg-peace-900/30 rounded-full flex items-center justify-center mb-6 group-hover:bg-peace-500 group-hover:text-white transition-colors duration-300">
+                        <i class="fa-solid fa-users text-2xl text-peace-600 dark:text-peace-400 group-hover:text-white"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-3 font-serif">Memoria Histórica</h4>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Preservar los relatos y experiencias del pasado para educar a las futuras generaciones y honrar a las víctimas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actuar Section -->
+    <section id="actuar" class="py-16 md:py-24 bg-white dark:bg-gray-800 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-peace-600 dark:bg-peace-800 rounded-3xl overflow-hidden shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <div class="p-10 md:p-16 flex flex-col justify-center">
+                        <h3 class="text-3xl font-bold text-white font-serif mb-4">¿Cómo puedes ser un agente de paz?</h3>
+                        <p class="text-peace-100 text-lg mb-8 leading-relaxed">
+                            La reconciliación comienza en nuestras acciones diarias. No necesitas estar en zonas de conflicto para contribuir a una cultura de paz.
+                        </p>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check-circle text-peace-300 mt-1 mr-3 text-lg"></i>
+                                <span class="text-white">Practica la empatía activa y la escucha sin prejuicios.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check-circle text-peace-300 mt-1 mr-3 text-lg"></i>
+                                <span class="text-white">Educa sobre la resolución pacífica de conflictos en tu entorno.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check-circle text-peace-300 mt-1 mr-3 text-lg"></i>
+                                <span class="text-white">Apoya iniciativas locales de reparación y memoria.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check-circle text-peace-300 mt-1 mr-3 text-lg"></i>
+                                <span class="text-white">Desafía la discriminación y los discursos de odio.</span>
+                            </li>
+                        </ul>
+                        
+                        <div>
+                            <button id="compromiso-btn" class="bg-white text-peace-700 dark:text-peace-900 hover:bg-gray-10 font-bold py-3 px-8 rounded-full shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                                Firmar mi compromiso de paz
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-earth-100 dark:bg-gray-700 p-10 md:p-16 flex items-center justify-center relative overflow-hidden">
+                        <!-- Decorative element -->
+                        <i class="fa-solid fa-seedling text-9xl text-earth-200 dark:text-gray-600 absolute -bottom-10 -right-10 opacity-50 transform rotate-[-20deg]"></i>
+                        
+                        <div class="relative z-10 text-center bg-white/80 dark:bg-gray-800/80 backdrop-blur p-8 rounded-2xl shadow-xl w-full max-w-md">
+                            <h4 class="text-xl font-bold text-gray-900 dark:text-white mb-4 font-serif">Muro de la Reflexión</h4>
+                            <p class="text-gray-600 dark:text-gray-300 text-sm mb-6 italic">"¿Qué pequeño paso darás hoy para fomentar la reconciliación?"</p>
+                            
+                            <form id="reflexion-form" class="space-y-4">
+                                <div>
+                                    <textarea id="reflexion-texto" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-peace-500 focus:border-transparent transition-all resize-none" placeholder="Comparte tu pensamiento..."></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-peace-600 hover:bg-peace-700 text-white font-medium py-2 px-4 rounded-xl transition-colors duration-300">
+                                    Publicar Reflexión
+                                </button>
+                            </form>
+                            
+                            <!-- Custom Message Box for Feedback -->
+                            <div id="feedback-msg" class="hidden mt-4 p-3 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-lg text-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-check"></i>
+                                <span id="feedback-text">¡Gracias por tu mensaje!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center md:items-start">
+                
+                <div class="text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-2 mb-4">
+                        <i class="fa-solid fa-dove text-peace-400 text-2xl"></i>
+                        <span class="font-serif font-bold text-xl">Paz & Reconciliación</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        Un espacio digital dedicado a la promoción de la cultura de paz, el entendimiento mutuo y la sanación colectiva.
+                    </p>
+                </div>
+                
+                <div class="text-center">
+                    <h4 class="font-bold text-lg mb-4 text-gray-200">Enlaces Rápidos</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#inicio" class="hover:text-peace-400 transition-colors">Inicio</a></li>
+                        <li><a href="#entender" class="hover:text-peace-400 transition-colors">Entender la Paz</a></li>
+                        <li><a href="#pilares" class="hover:text-peace-400 transition-colors">Pilares</a></li>
+                        <li><a href="#actuar" class="hover:text-peace-400 transition-colors">Tomar Acción</a></li>
+                    </ul>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <h4 class="font-bold text-lg mb-4 text-gray-200">Recursos</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-peace-400 transition-colors">Comisiones de la Verdad</a></li>
+                        <li><a href="#" class="hover:text-peace-400 transition-colors">Derechos Humanos</a></li>
+                        <li><a href="#" class="hover:text-peace-400 transition-colors">Resolución de Conflictos</a></li>
+                    </ul>
+                </div>
+                
+            </div>
+            
+            <div class="mt-12 pt-8 border-t border-gray-800 text-center text-sm text-gray-500">
+                <p>&copy; 2026 Paz & Reconciliación. Creado para educar e inspirar.</p>
+                <div class="mt-4 flex justify-center space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Theme Toggling Logic ---
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const themeToggleMobileBtn = document.getElementById('theme-toggle-mobile');
+            const themeIconMobile = document.getElementById('theme-icon-mobile');
+            const htmlElement = document.documentElement;
+
+            // Check system preference or localStorage
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlElement.classList.add('dark');
+                updateIcons('dark');
+            } else {
+                htmlElement.classList.remove('dark');
+                updateIcons('light');
+            }
+
+            function updateIcons(theme) {
+                if (theme === 'dark') {
+                    themeIcon.classList.remove('fa-moon');
+                    themeIcon.classList.add('fa-sun');
+                    themeIconMobile.classList.remove('fa-moon');
+                    themeIconMobile.classList.add('fa-sun');
+                } else {
+                    themeIcon.classList.remove('fa-sun');
+                    themeIcon.classList.add('fa-moon');
+                    themeIconMobile.classList.remove('fa-sun');
+                    themeIconMobile.classList.add('fa-moon');
+                }
+            }
+
+            function toggleTheme() {
+                if (htmlElement.classList.contains('dark')) {
+                    htmlElement.classList.remove('dark');
+                    localStorage.setItem('theme', 'light');
+                    updateIcons('light');
+                } else {
+                    htmlElement.classList.add('dark');
+                    localStorage.setItem('theme', 'dark');
+                    updateIcons('dark');
+                }
+            }
+
+            themeToggleBtn.addEventListener('click', toggleTheme);
+            themeToggleMobileBtn.addEventListener('click', toggleTheme);
+
+            // --- Mobile Menu Toggle ---
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu on link click
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+
+            // --- Form Handling & Custom Message Box (No Alerts) ---
+            const form = document.getElementById('reflexion-form');
+            const feedbackMsg = document.getElementById('feedback-msg');
+            const feedbackText = document.getElementById('feedback-text');
+            const textarea = document.getElementById('reflexion-texto');
+            const compromisoBtn = document.getElementById('compromiso-btn');
+
+            function showMessage(msg, isSuccess = true) {
+                feedbackText.textContent = msg;
+                feedbackMsg.classList.remove('hidden', 'bg-green-100', 'text-green-700', 'bg-red-100', 'text-red-700', 'dark:bg-green-900/30', 'dark:bg-red-900/30');
+                
+                if (isSuccess) {
+                    feedbackMsg.classList.add('bg-green-100', 'text-green-700', 'dark:bg-green-900/30', 'dark:text-green-400');
+                    feedbackMsg.innerHTML = `<i class="fa-solid fa-circle-check"></i> <span>${msg}</span>`;
+                } else {
+                    feedbackMsg.classList.add('bg-red-100', 'text-red-700', 'dark:bg-red-900/30', 'dark:text-red-400');
+                    feedbackMsg.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> <span>${msg}</span>`;
+                }
+
+                setTimeout(() => {
+                    feedbackMsg.classList.add('hidden');
+                }, 3000);
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const text = textarea.value.trim();
+                
+                if (text === '') {
+                    showMessage('Por favor, escribe algo antes de publicar.', false);
+                    return;
+                }
+
+                // Simulate saving data
+                showMessage('¡Gracias por compartir tu reflexión!');
+                textarea.value = '';
+            });
+
+            compromisoBtn.addEventListener('click', () => {
+                const originalText = compromisoBtn.textContent;
+                compromisoBtn.innerHTML = '<i class="fa-solid fa-check"></i> Compromiso Firmado';
+                compromisoBtn.classList.remove('text-peace-700', 'dark:text-peace-900');
+                compromisoBtn.classList.add('bg-green-500', 'text-white', 'hover:bg-green-600');
+                
+                // Reset after 3 seconds to allow clicking again for demo purposes
+                setTimeout(() => {
+                    compromisoBtn.textContent = originalText;
+                    compromisoBtn.classList.add('text-peace-700', 'dark:text-peace-900');
+                    compromisoBtn.classList.remove('bg-green-500', 'text-white', 'hover:bg-green-600');
+                }, 3000);
+            });
+
+            // Smooth scrolling for anchor links is handled by Tailwind's scroll-smooth class on html
+        });
+    </script>
+</body>
+</html>
